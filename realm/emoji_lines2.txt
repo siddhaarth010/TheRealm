@@ -1,0 +1,23 @@
+apps/web/src/app/campaigns/[id]/character/page.tsx:207:             <h4 className="text-sm font-bold text-[var(--color-accent-300)] mb-3">📋 Skills</h4>
+apps/web/src/app/campaigns/[id]/character/page.tsx:241:                     ⚔️
+apps/web/src/app/campaigns/[id]/character/page.tsx:260:                 <span className="w-4 h-4 rounded-full bg-[var(--color-accent-400)]/20 flex items-center justify-center text-[10px] border border-[var(--color-accent-400)]/30">🛡️</span> 
+apps/web/src/app/campaigns/[id]/character/page.tsx:289:                     <h4 className="text-sm font-bold text-[var(--color-accent-300)]">✨ Spell Slots</h4>
+apps/web/src/app/campaigns/[id]/character/page.tsx:294:                       🌙 Long Rest
+apps/web/src/app/campaigns/[id]/character/page.tsx:325:                 <div style={{ fontSize: '2rem', marginBottom: 'var(--space-2)', opacity: 0.4 }}>⚔️</div>
+apps/web/src/app/campaigns/[id]/create-character/page.tsx:125:   const [portraitEmoji, setPortraitEmoji] = useState('🧑‍');
+apps/web/src/app/campaigns/[id]/create-character/page.tsx:131:   const emojis = ['🧑‍', '👨‍', '🧝', '🧝‍♂️', '🧙‍♂️', '🧛', '🧟', '🦹', '🥷'];
+apps/web/src/app/campaigns/[id]/create-character/page.tsx:289:                 <span style={{ fontSize: '3rem' }}>✨</span>
+apps/web/src/app/campaigns/[id]/create-character/page.tsx:300:                 <span style={{ fontSize: '3rem' }}>⚔️</span>
+apps/web/src/app/campaigns/[id]/homebrew/page.tsx:99:                  🩸 Monsters ({registry.monsters.length})
+apps/web/src/app/campaigns/[id]/homebrew/page.tsx:105:                 🎒 Items ({registry.items.length})
+apps/web/src/app/campaigns/[id]/homebrew/page.tsx:111:                  ✨ Spells ({registry.spells.length})
+apps/web/src/app/campaigns/[id]/npcs/page.tsx:53:               <span className="bg-[var(--color-bg-raised)] p-2 rounded-lg border border-[var(--color-border)] shadow-inner">📖</span> 
+apps/web/src/app/campaigns/[id]/npcs/page.tsx:79:                       npc.portrait_url || '👤'
+apps/web/src/app/campaigns/[id]/npcs/page.tsx:108:               <button onClick={() => setEditingNPC(npc)} className="btn btn--secondary btn--sm">✎ Edit</button>
+apps/web/src/app/campaigns/[id]/npcs/page.tsx:113:               }} className="btn btn--primary btn--sm" style={{ backgroundColor: 'var(--color-danger)', borderColor: 'var(--color-danger)' }}>✖</button>
+apps/web/src/app/campaigns/[id]/play/page.tsx:246:                 ⚔️ Roster
+apps/web/src/app/campaigns/[id]/play/page.tsx:252:                 🗺️ Battle Map
+apps/web/src/app/campaigns/[id]/play/page.tsx:260:                   📷 {sessionState.battle_map?.image_url ? 'Change Map' : 'Upload Map'}
+apps/web/src/app/campaigns/[id]/play/page.tsx:268:                     {sessionState.battle_map.is_revealed ? '👁️ Visible' : '🙈 Hidden'}
+apps/web/src/app/campaigns/[id]/play/page.tsx:303:                   <div style={{ fontSize: '3rem', opacity: 0.4 }}>🗺️</div>
+apps/web/src/app/campaigns/[id]/play/page.tsx:306:                     <button onClick={handleMapUpload} className="btn btn--primary">📷 Upload Image URL</button>

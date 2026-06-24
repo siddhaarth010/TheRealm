@@ -1,0 +1,142 @@
+[
+  {
+    "id": "pregen-fighter",
+    "name": "Valeros",
+    "race": "Human",
+    "class": "Fighter",
+    "level": 1,
+    "alignment": "Neutral Good",
+    "background": "Soldier",
+    "stats": {
+      "str": 16,
+      "dex": 13,
+      "con": 15,
+      "int": 11,
+      "wis": 12,
+      "cha": 9
+    },
+    "ac": 16,
+    "hp_max": 12,
+    "hp_current": 12,
+    "speed": 30,
+    "initiative": 1,
+    "attacks": [
+      {
+        "name": "Longsword",
+        "bonus": 5,
+        "damage": "1d8+3 slashing"
+      },
+      {
+        "name": "Javelin",
+        "bonus": 5,
+        "damage": "1d6+3 piercing"
+      }
+    ],
+    "is_srd": true
+  },
+  {
+    "id": "pregen-wizard",
+    "name": "Ezren",
+    "race": "High Elf",
+    "class": "Wizard",
+    "level": 1,
+    "alignment": "Chaotic Good",
+    "background": "Sage",
+    "stats": {
+      "str": 8,
+      "dex": 14,
+      "con": 13,
+      "int": 16,
+      "wis": 12,
+      "cha": 10
+    },
+    "ac": 12,
+    "hp_max": 7,
+    "hp_current": 7,
+    "speed": 30,
+    "initiative": 2,
+    "attacks": [
+      {
+        "name": "Fire Bolt",
+        "bonus": 5,
+        "damage": "1d10 fire"
+      },
+      {
+        "name": "Quarterstaff",
+        "bonus": 1,
+        "damage": "1d6-1 bludgeoning"
+      }
+    ],
+    "is_srd": true
+  },
+  {
+    "id": "pregen-rogue",
+    "name": "Merisiel",
+    "race": "Lightfoot Halfling",
+    "class": "Rogue",
+    "level": 1,
+    "alignment": "Chaotic Neutral",
+    "background": "Criminal",
+    "stats": {
+      "str": 8,
+      "dex": 17,
+      "con": 14,
+      "int": 13,
+      "wis": 10,
+      "cha": 12
+    },
+    "ac": 14,
+    "hp_max": 10,
+    "hp_current": 10,
+    "speed": 25,
+    "initiative": 3,
+    "attacks": [
+      {
+        "name": "Shortbow",
+        "bonus": 5,
+        "damage": "1d6+3 piercing"
+      },
+      {
+        "name": "Rapier",
+        "bonus": 5,
+        "damage": "1d8+3 piercing"
+      }
+    ],
+    "is_srd": true
+  },
+  {
+    "id": "pregen-cleric",
+    "name": "Kyra",
+    "race": "Hill Dwarf",
+    "class": "Cleric",
+    "level": 1,
+    "alignment": "Lawful Good",
+    "background": "Acolyte",
+    "stats": {
+      "str": 14,
+      "dex": 10,
+      "con": 15,
+      "int": 10,
+      "wis": 16,
+      "cha": 12
+    },
+    "ac": 18,
+    "hp_max": 11,
+    "hp_current": 11,
+    "speed": 25,
+    "initiative": 0,
+    "attacks": [
+      {
+        "name": "Warhammer",
+        "bonus": 4,
+        "damage": "1d8+2 bludgeoning"
+      },
+      {
+        "name": "Sacred Flame",
+        "bonus": 0,
+        "damage": "1d8 radiant (DC 13)"
+      }
+    ],
+    "is_srd": true
+  }
+]

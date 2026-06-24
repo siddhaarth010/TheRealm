@@ -1,0 +1,9 @@
+151:             📖 Compendium
+232:                       <span style={{ fontSize: '10px' }}>{m.role === 'dm' ? '👑' : '⚔️'}</span>
+605:                         {userCharacter.portrait_url || '🧑‍'}
+654:                         }} className="btn btn--ghost btn--sm">✏️ Edit</button>
+743:                         <h3>✨ Spell Slots</h3>
+748:                           🌙 Long Rest
+780:                     <h3>📋 Skills</h3>
+810:                       <h3>⚔️ Attacks & Equipment</h3>
+838:                       <h3>📖 Personality & Background</h3>

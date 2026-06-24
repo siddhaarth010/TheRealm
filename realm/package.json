@@ -1,0 +1,26 @@
+{
+  "name": "realm",
+  "version": "0.1.0",
+  "private": true,
+  "description": "REALM — Unified TTRPG Platform",
+  "workspaces": [
+    "apps/api",
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=apps/web",
+    "dev:api": "cd apps/api && uvicorn main:app --reload --port 8000",
+    "dev:all": "concurrently -n \"api,web,tunnel\" -c \"magenta,cyan,yellow\" \"npm run dev:api\" \"npm run dev\" \"cloudflared tunnel --config config.yml run thebetatesters-local\"",
+    "build": "npm run build --workspace=apps/web",
+    "lint": "npm run lint --workspace=apps/web",
+    "typecheck": "npm run typecheck --workspace=apps/web"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.3"
+  }
+}

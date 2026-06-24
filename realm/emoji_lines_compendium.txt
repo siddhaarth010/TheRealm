@@ -1,0 +1,9 @@
+apps/web/src/app/compendium/layout.tsx:40:             <span>📖</span> Compendium
+apps/web/src/app/compendium/page.tsx:21:             <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-lg)', color: 'var(--color-accent-300)' }}>⚖️ Rules & Conditions</h3>
+apps/web/src/app/compendium/page.tsx:29:             <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-lg)', color: 'var(--color-accent-300)' }}>🐉 Bestiary</h3>
+apps/web/src/app/compendium/page.tsx:37:             <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-lg)', color: 'var(--color-accent-300)' }}>✨ Spells & Magic</h3>
+apps/web/src/app/compendium/page.tsx:45:             <h3 style={{ fontFamily: 'var(--font-display)', fontSize: 'var(--text-lg)', color: 'var(--color-accent-300)' }}>⚔️ Equipment</h3>
+apps/web/src/app/compendium/items/page.tsx:44:           <span style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', opacity: 0.5 }}>🔍</span>
+apps/web/src/app/compendium/monsters/page.tsx:49:           <span style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', opacity: 0.5 }}>🔍</span>
+apps/web/src/app/compendium/rules/page.tsx:108:         <span style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', opacity: 0.5 }}>🔍</span>
+apps/web/src/app/compendium/spells/page.tsx:45:           <span style={{ position: 'absolute', left: '12px', top: '50%', transform: 'translateY(-50%)', opacity: 0.5 }}>🔍</span>

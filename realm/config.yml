@@ -1,0 +1,21 @@
+tunnel: 830f69c8-6d95-43fe-8cd7-d87ab2a61122
+credentials-file: C:\Users\haris\.cloudflared\830f69c8-6d95-43fe-8cd7-d87ab2a61122.json
+
+ingress:
+  - hostname: thebetatesters.xyz
+    service: http://localhost:3000
+    originRequest:
+      httpHostHeader: localhost
+  - hostname: app.thebetatesters.xyz
+    service: http://localhost:3000
+    originRequest:
+      httpHostHeader: localhost
+  - hostname: app.betatesters.com
+    service: http://localhost:3000
+    originRequest:
+      httpHostHeader: localhost
+  - hostname: betatesters.com
+    service: http://localhost:3000
+    originRequest:
+      httpHostHeader: localhost
+  - service: http_status:404

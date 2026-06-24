@@ -1,0 +1,23 @@
+apps/web/src/app/dashboard/page.tsx:94:             📖 Compendium
+apps/web/src/components/CharacterCard.tsx:136:             <span style={{ fontSize: '2.5rem' }}>{portraitEmoji || '🧑‍'}</span>
+apps/web/src/components/RulesLookup.tsx:112:               <button onClick={() => setIsOpen(false)} className="btn btn--ghost btn--sm">✖</button>
+apps/web/src/components/character/LevelUpWizard.tsx:94:             {character.portrait_url || '🧑‍'}
+apps/web/src/components/character/LevelUpWizard.tsx:99:               {character.class} <span style={{ color: 'var(--color-accent-300)' }}>{character.level} ➔ {targetLevel}</span>
+apps/web/src/components/character/LevelUpWizard.tsx:274:                     <div style={{ fontSize: '2rem' }}>{character.hp_max} <span style={{ color: 'var(--color-accent-500)' }}>➔ {newHpMax}</span></div>
+apps/web/src/components/character/LevelUpWizard.tsx:278:                     <div style={{ fontSize: '2rem' }}>{character.level} <span style={{ color: 'var(--color-accent-500)' }}>➔ {targetLevel}</span></div>
+apps/web/src/components/homebrew/EntityDetailModal.tsx:128:           ✕
+apps/web/src/components/npc/NPCEditor.tsx:55:           <button onClick={onCancel} className="btn btn--ghost btn--sm">✖</button>
+apps/web/src/components/npc/NPCEditor.tsx:62:               <label className="block text-sm font-bold text-[var(--color-accent-400)] mb-2">[⚡] Quick Start with Archetype</label>
+apps/web/src/components/npc/NPCQuickAccess.tsx:22:         <button onClick={onClose} className="btn btn--ghost btn--sm">✖</button>
+apps/web/src/components/session/BattleMapViewer.tsx:32:         case 'Poisoned': return '🤢';
+apps/web/src/components/session/BattleMapViewer.tsx:33:         case 'Stunned': return '💫';
+apps/web/src/components/session/BattleMapViewer.tsx:34:         case 'Paralyzed': return '⚡';
+apps/web/src/components/session/BattleMapViewer.tsx:36:         case 'Unconscious': return '💤';
+apps/web/src/components/session/BattleMapViewer.tsx:37:         case 'Dead': return '💀';
+apps/web/src/components/session/BattleMapViewer.tsx:38:         case 'Blinded': return '👁️‍🗨️';
+apps/web/src/components/session/BattleMapViewer.tsx:39:         case 'Charmed': return '💖';
+apps/web/src/components/session/BattleMapViewer.tsx:40:         case 'Frightened': return '😨';
+apps/web/src/components/session/BattleMapViewer.tsx:41:         case 'Invisible': return '👻';
+apps/web/src/components/session/BattleMapViewer.tsx:42:         default: return '⚠️';
+apps/web/src/components/session/BattleMapViewer.tsx:233:               ✋ Move Tokens
+apps/web/src/components/session/BattleMapViewer.tsx:239:               🔦 Reveal Area
