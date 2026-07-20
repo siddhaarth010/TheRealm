@@ -3,6 +3,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { Campaign, CampaignMember, Character, Message, SessionZeroConfig, CampaignTone, CampaignRole, LiveSessionState, CombatParticipant, Condition, WorldMapState, MapPin, HomebrewRegistry, HomebrewMonster, HomebrewItem, HomebrewSpell, SessionRecap, SessionEvent, SessionEventType } from '@realm/shared';
 import { useAuth } from './AuthContext';
+import { get, set } from 'idb-keyval';
 
 interface RealmDataContextType {
   campaigns: Campaign[];
@@ -162,7 +163,24 @@ export function RealmDataProvider({ children }: { children: React.ReactNode }) {
       setCharacters(localCharacters ? JSON.parse(localCharacters) : []);
       setMessages(localMessages ? JSON.parse(localMessages) : []);
       setPolls(localPolls ? JSON.parse(localPolls) : {});
-      setWorldMaps(localWorldMaps ? JSON.parse(localWorldMaps) : {});
+      
+      // Async load for massive map files using IndexedDB to avoid QuotaExceededError
+      get('realm_db_world_maps').then(idbMaps => {
+        if (idbMaps) {
+          setWorldMaps(idbMaps);
+        } else if (localWorldMaps) {
+          // Migration from localStorage to IndexedDB
+          const parsed = JSON.parse(localWorldMaps);
+          setWorldMaps(parsed);
+          set('realm_db_world_maps', parsed).catch(console.error);
+        } else {
+          setWorldMaps({});
+        }
+      }).catch(err => {
+        console.error('IDB load error, fallback to LS', err);
+        setWorldMaps(localWorldMaps ? JSON.parse(localWorldMaps) : {});
+      });
+
       setHomebrew(localHomebrew ? JSON.parse(localHomebrew) : {});
       setSessionRecaps(localRecaps ? JSON.parse(localRecaps) : []);
       setNpcs(localNpcs ? JSON.parse(localNpcs) : []);
@@ -279,6 +297,7 @@ export function RealmDataProvider({ children }: { children: React.ReactNode }) {
         [SEED_CAMPAIGN_ID]: {
           campaign_id: SEED_CAMPAIGN_ID,
           map_image_url: null,
+          svg_data: null,
           bounds_x: 1000,
           bounds_y: 1000,
           pins: []
@@ -330,7 +349,7 @@ export function RealmDataProvider({ children }: { children: React.ReactNode }) {
       localStorage.setItem('realm_db_messages', JSON.stringify(seedMessages));
       localStorage.setItem('realm_db_polls', JSON.stringify(seedPolls));
       localStorage.setItem('realm_db_live_sessions', JSON.stringify(seedLiveSessions));
-      localStorage.setItem('realm_db_world_maps', JSON.stringify(seedWorldMaps));
+      set('realm_db_world_maps', seedWorldMaps).catch(console.error);
       localStorage.setItem('realm_db_homebrew', JSON.stringify(seedHomebrew));
       localStorage.setItem('realm_db_recaps', JSON.stringify(seedRecaps));
       localStorage.setItem('realm_db_npcs', JSON.stringify([]));
@@ -354,7 +373,7 @@ export function RealmDataProvider({ children }: { children: React.ReactNode }) {
     localStorage.setItem('realm_db_messages', JSON.stringify(updatedMessages));
     localStorage.setItem('realm_db_polls', JSON.stringify(updatedPolls));
     localStorage.setItem('realm_db_live_sessions', JSON.stringify(updatedLiveSessions));
-    localStorage.setItem('realm_db_world_maps', JSON.stringify(updatedWorldMaps));
+    set('realm_db_world_maps', updatedWorldMaps).catch(console.error);
     localStorage.setItem('realm_db_homebrew', JSON.stringify(updatedHomebrew));
   };
 

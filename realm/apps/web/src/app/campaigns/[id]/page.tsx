@@ -10,9 +10,6 @@ import DiceOverlay3D from '../../../components/DiceOverlay3D';
 import { RuleLink, RULES_DB } from '../../../components/RulesLookup';
 import LevelUpWizard from '../../../components/character/LevelUpWizard';
 import { BookOpen, Crown, Sword, User, Pencil, Sparkles, Moon, ClipboardList, Book, Wrench } from 'lucide-react';
-import AzgaarGenerator from '../../../components/AzgaarGenerator';
-import WatabouGenerator from '../../../components/WatabouGenerator';
-import MipuiGenerator from '../../../components/MipuiGenerator';
 import MoodistGenerator from '../../../components/MoodistGenerator';
 
 export default function CampaignHubPage() {
@@ -37,8 +34,7 @@ export default function CampaignHubPage() {
   } = useRealmData();
 
   const campaignId = params?.id as string;
-  const [activeTab, setActiveTab] = useState<'lobby' | 'chat' | 'character' | 'rules' | 'generators'>('lobby');
-  const [activeGenerator, setActiveGenerator] = useState<'azgaar' | 'watabou' | 'mipui' | 'moodist'>('azgaar');
+  const [activeTab, setActiveTab] = useState<'lobby' | 'chat' | 'character' | 'rules'>('lobby');
   const [copiedCode, setCopiedCode] = useState(false);
   const [showDiceTray, setShowDiceTray] = useState(false);
   const [diceContext, setDiceContext] = useState('');

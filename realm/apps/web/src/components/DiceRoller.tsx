@@ -15,6 +15,7 @@ interface DiceRollerProps {
 export default function DiceRoller({ campaignId, sessionId, onRollResult, onLogEvent, playerName }: DiceRollerProps) {
   const [selectedDie, setSelectedDie] = useState<DieType>('d20');
   const [modifier, setModifier] = useState<number>(0);
+  const [advantageState, setAdvantageState] = useState<'normal' | 'advantage' | 'disadvantage'>('normal');
   const [isRolling, setIsRolling] = useState(false);
   const [rollResult, setRollResult] = useState<{ roll: number; total: number; die: DieType } | null>(null);
 
@@ -36,7 +37,21 @@ export default function DiceRoller({ campaignId, sessionId, onRollResult, onLogE
     // 2D animation timing (500ms per spec — no 3D physics)
     setTimeout(() => {
       const sides = parseInt(selectedDie.substring(1));
-      const rolledValue = Math.floor(Math.random() * sides) + 1;
+      let roll1 = Math.floor(Math.random() * sides) + 1;
+      let roll2 = Math.floor(Math.random() * sides) + 1;
+      let rolledValue = roll1;
+      let advStr = '';
+
+      if (selectedDie === 'd20') {
+        if (advantageState === 'advantage') {
+          rolledValue = Math.max(roll1, roll2);
+          advStr = ` with Advantage [${roll1}, ${roll2}]`;
+        } else if (advantageState === 'disadvantage') {
+          rolledValue = Math.min(roll1, roll2);
+          advStr = ` with Disadvantage [${roll1}, ${roll2}]`;
+        }
+      }
+
       const total = rolledValue + modifier;
 
       setRollResult({ roll: rolledValue, total, die: selectedDie });
@@ -44,7 +59,7 @@ export default function DiceRoller({ campaignId, sessionId, onRollResult, onLogE
 
       // Construct message
       const modStr = modifier === 0 ? '' : modifier > 0 ? ` + ${modifier}` : ` - ${Math.abs(modifier)}`;
-      const messageContent = ` rolled ${selectedDie}: [${rolledValue}]${modStr} = **${total}**`;
+      const messageContent = ` rolled ${selectedDie}${advStr}: [${rolledValue}]${modStr} = **${total}**`;
       onRollResult(messageContent);
 
       // Log to session events
@@ -52,7 +67,7 @@ export default function DiceRoller({ campaignId, sessionId, onRollResult, onLogE
         session_id: sessionId,
         type: 'dice_roll',
         actor_name: playerName,
-        description: `${playerName} rolled ${selectedDie}: [${rolledValue}]${modStr} = ${total}`,
+        description: `${playerName} rolled ${selectedDie}${advStr}: [${rolledValue}]${modStr} = ${total}`,
       });
 
       // Natural 20 celebration
@@ -79,6 +94,33 @@ export default function DiceRoller({ campaignId, sessionId, onRollResult, onLogE
           </button>
         ))}
       </div>
+
+      {/* Advantage/Disadvantage (only for d20 usually, but we'll show it generally and just apply to d20) */}
+      {selectedDie === 'd20' && (
+        <div style={{ display: 'flex', justifyContent: 'center', gap: '8px', marginBottom: '12px' }}>
+          <button 
+            className={`btn btn--sm ${advantageState === 'disadvantage' ? 'btn--danger' : 'btn--ghost'}`}
+            style={{ fontSize: '10px', padding: '2px 8px' }}
+            onClick={() => setAdvantageState(prev => prev === 'disadvantage' ? 'normal' : 'disadvantage')}
+          >
+            Disadv
+          </button>
+          <button 
+            className={`btn btn--sm ${advantageState === 'normal' ? 'btn--primary' : 'btn--ghost'}`}
+            style={{ fontSize: '10px', padding: '2px 8px' }}
+            onClick={() => setAdvantageState('normal')}
+          >
+            Normal
+          </button>
+          <button 
+            className={`btn btn--sm ${advantageState === 'advantage' ? 'btn--success' : 'btn--ghost'}`}
+            style={{ fontSize: '10px', padding: '2px 8px', background: advantageState === 'advantage' ? 'var(--color-success)' : undefined }}
+            onClick={() => setAdvantageState(prev => prev === 'advantage' ? 'normal' : 'advantage')}
+          >
+            Adv
+          </button>
+        </div>
+      )}
 
       {/* Modifier */}
       <div className="dice-tray__modifier">

@@ -19,7 +19,7 @@ export default async function RulesPage({ params }: { params: Promise<{ id: stri
         </div>
       </header>
 
-      <main className="flex-1 overflow-y-auto p-8">
+      <main className="flex-1 overflow-y-auto min-h-0 p-8">
         <div className="max-w-4xl mx-auto">
           <RulesBrowser initialRules={rules} />
         </div>

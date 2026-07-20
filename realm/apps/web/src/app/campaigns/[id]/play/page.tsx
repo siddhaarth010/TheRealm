@@ -20,10 +20,12 @@ import dynamic from 'next/dynamic';
 import PartyHUD from '@/components/session/hud/PartyHUD';
 import ActionBarHUD from '@/components/session/hud/ActionBarHUD';
 
-const BattleMapViewer = dynamic(() => import('@/components/session/BattleMapViewer'), {
+const VTTCanvas = dynamic(() => import('@/engine/rendering/VTTCanvas'), {
   ssr: false,
-  loading: () => <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--color-bg-base)', color: 'var(--color-text-primary)' }}>Loading Map Engine...</div>
+  loading: () => <div style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--color-bg-base)', color: 'var(--color-text-primary)' }}>Loading VTT Engine...</div>
 });
+
+import { SessionSyncProvider } from '@/engine/sync/SessionSyncProvider';
 
 export default function PlaySessionPage() {
   const params = useParams();
@@ -226,9 +228,8 @@ export default function PlaySessionPage() {
   }
 
   return (
-    <div className="session-layout">
-      
-      {/* ===== TOP BAR ===== */}
+    <SessionSyncProvider sessionId={sessionState.session_id} initialParticipants={sessionState.participants}>
+      <div className="session-layout">
       <header className="session-topbar">
         <div className="session-topbar__left">
           <button
@@ -340,17 +341,21 @@ export default function PlaySessionPage() {
           ) : (
             <div style={{ width: '100%', flexGrow: 1, minHeight: 0, border: '1px solid var(--color-border)', borderRadius: 'var(--radius-lg)', overflow: 'hidden', position: 'relative' }}>
               {sessionState.battle_map?.image_url ? (
-                <BattleMapViewer
-                  mapImageUrl={sessionState.battle_map.image_url}
-                  isRevealed={sessionState.battle_map.is_revealed}
-                  participants={sessionState.participants}
-                  activeParticipantId={sessionState.active_participant_id}
+                <VTTCanvas
+                  scene={{
+                    id: 'temp-scene',
+                    campaign_id: campaignId,
+                    name: 'Battle Map',
+                    type: 'battle_map',
+                    background_image_url: sessionState.battle_map.image_url,
+                    grid_type: 'square',
+                    grid_size_px: 100,
+                    width_px: 2000,
+                    height_px: 2000,
+                    parent_scene_id: null,
+                    created_at: new Date().toISOString()
+                  }}
                   isDM={isDM}
-                  onMapClick={handleMapClick}
-                  onTokenClick={(p) => isDM && setSelectedTokenId(selectedTokenId === p.id ? null : p.id)}
-                  onTokenDragEnd={(pid, x, y) => moveParticipantToken(campaignId, pid, Math.round(x), Math.round(y))}
-                  revealedZones={sessionState.battle_map?.revealed_zones || []}
-                  onAddRevealedZone={(x, y, r) => addRevealedZone(campaignId, x, y, r)}
                 />
               ) : (
                 <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'var(--color-bg-deep)', color: 'var(--color-text-tertiary)', gap: 'var(--space-4)' }}>
@@ -455,6 +460,7 @@ export default function PlaySessionPage() {
           </div>
         </div>
       )}
-    </div>
+      </div>
+    </SessionSyncProvider>
   );
 }

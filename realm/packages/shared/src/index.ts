@@ -10,6 +10,7 @@ export type CampaignStatus = 'active' | 'archived';
 export type CampaignRole = 'dm' | 'player';
 export type SessionStatus = 'scheduled' | 'active' | 'completed';
 export type MapType = 'world' | 'region' | 'battle';
+export type PinCategory = 'city' | 'capital' | 'dungeon' | 'forest' | 'tavern' | 'temple' | 'ruins' | 'quest' | 'encounter' | 'custom';
 export type GridType = 'square' | 'hex' | 'none';
 export type SubscriptionTier = 'free' | 'dm_license';
 export type RollType = 'attack' | 'save' | 'check' | 'damage' | 'initiative' | 'other';
@@ -147,9 +148,14 @@ export interface MapPin {
   y: number;
   name: string;
   icon: string;
+  category: PinCategory;
   description: string;
+  lore: string;
   dm_notes: string;
   is_revealed: boolean;
+  tags: string[];
+  color: string;
+  linked_npc_ids: string[];
   linked_npcs?: string[];
   session_history?: string[];
 }
@@ -313,6 +319,91 @@ export interface CRCalculatorOutput {
 
 // ---- Live Session Types ----
 
+// ---- Live Session Engine (VTT) Types ----
+
+export type SceneType = 'world_map' | 'region_map' | 'battle_map';
+export type DurationType = 'rounds' | 'until_target_turn_start' | 'until_target_turn_end' | 'until_source_turn_start' | 'concentration' | 'permanent';
+
+export interface Scene {
+  id: string;
+  campaign_id: string;
+  name: string;
+  type: SceneType;
+  background_image_url: string | null;
+  grid_type: GridType;
+  grid_size_px: number;
+  width_px: number;
+  height_px: number;
+  parent_scene_id: string | null;
+  created_at: string;
+}
+
+export interface LiveToken {
+  id: string;
+  scene_id: string;
+  session_id: string | null;
+  campaign_id: string;
+  x: number;
+  y: number;
+  rotation: number;
+  size_category: CreatureSize;
+  elevation: number;
+  image_url: string | null;
+  owner_user_id: string | null;
+  linked_character_id: string | null;
+  linked_monster_id: string | null;
+  name: string;
+  current_hp: number;
+  max_hp: number;
+  temp_hp: number;
+  visible_to_players: boolean;
+  locked: boolean;
+  z_index: number;
+  created_at: string;
+}
+
+export interface CombatEncounter {
+  id: string;
+  session_id: string;
+  scene_id: string | null;
+  status: 'active' | 'completed';
+  current_round: number;
+  current_turn_index: number;
+  created_at: string;
+}
+
+export interface Combatant {
+  id: string;
+  encounter_id: string;
+  token_id: string;
+  initiative_roll: number | null;
+  dexterity_modifier: number;
+  turn_order_index: number | null;
+  manual_tiebreak_order: number;
+  created_at: string;
+}
+
+export interface ConditionInstance {
+  id: string;
+  combatant_id: string;
+  condition_type: string;
+  duration_type: DurationType;
+  duration_value: number | null;
+  source_combatant_id: string | null;
+  applied_at_round: number;
+  applied_at_turn_index: number;
+  created_at: string;
+}
+
+export interface FogState {
+  id: string;
+  scene_id: string;
+  grid_width: number;
+  grid_height: number;
+  revealed_cells: string[];
+  updated_at: string;
+}
+
 // Legacy types — kept for World Map / future Tier 1 battle map
 export interface Token {
   id: string;
@@ -408,6 +499,7 @@ export interface LiveSessionState {
 export interface WorldMapState {
   campaign_id: string;
   map_image_url: string | null;
+  svg_data: string | null; // Raw SVG content for non-image maps
   bounds_x: number; // width of the map coordinate system
   bounds_y: number; // height of the map coordinate system
   pins: MapPin[];
@@ -446,7 +538,10 @@ export type RealtimeEventType =
   | 'condition_change'
   | 'dice_roll'
   | 'initiative_update'
+  | 'turn_advance'
+  | 'ping'
   | 'fog_reveal'
+  | 'fog_brush'
   | 'chat_message'
   | 'pin_reveal';
 

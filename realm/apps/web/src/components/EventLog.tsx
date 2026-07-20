@@ -28,7 +28,7 @@ export default function EventLog({ messages }: EventLogProps) {
       <div className="p-3 border-b border-white/5 bg-black/20">
         <h3 className="text-xs font-bold text-white/70 uppercase tracking-widest">Event Log</h3>
       </div>
-      <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-3">
+      <div ref={scrollRef} className="flex-1 overflow-y-auto min-h-0 p-4 space-y-3">
         {messages.map((msg) => (
           <div key={msg.id} className="text-sm bg-white/5 p-2.5 rounded-lg border border-white/5">
             <div className="font-semibold text-[var(--color-accent-400)] mb-0.5 text-xs tracking-wide">{getAuthorName(msg.user_id)}</div>

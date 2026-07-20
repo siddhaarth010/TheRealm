@@ -26,7 +26,7 @@ export function NPCQuickAccess({ npcs, onClose }: NPCQuickAccessProps) {
 
       {selectedNPC ? (
         // Detail View
-        <div className="p-4 overflow-y-auto flex-1">
+        <div className="p-4 overflow-y-auto flex-1 min-h-0">
           <button onClick={() => setSelectedNPC(null)} className="text-xs text-[var(--color-accent-400)] hover:underline mb-4 flex items-center gap-1">
             ← Back to list
           </button>
@@ -75,7 +75,7 @@ export function NPCQuickAccess({ npcs, onClose }: NPCQuickAccessProps) {
       ) : (
         // List View
         <>
-          <div className="p-3 border-b border-neutral-700">
+          <div className="p-3 border-b border-[var(--color-border)]">
             <input
               type="text"
               placeholder="Search NPCs..."
@@ -84,7 +84,7 @@ export function NPCQuickAccess({ npcs, onClose }: NPCQuickAccessProps) {
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
-          <div className="overflow-y-auto flex-1 p-2 space-y-1">
+          <div className="overflow-y-auto flex-1 min-h-0 p-2 space-y-1">
             {filteredNPCs.length === 0 ? (
               <div className="text-center text-[var(--color-text-secondary)] text-sm py-4">No NPCs found.</div>
             ) : (

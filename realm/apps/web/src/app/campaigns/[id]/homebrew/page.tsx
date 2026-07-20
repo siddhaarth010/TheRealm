@@ -88,7 +88,7 @@ export default function HomebrewManagerPage() {
         </div>
       </header>
 
-      <main className="flex-1 overflow-y-auto p-8">
+      <main className="flex-1 overflow-y-auto min-h-0 p-8">
         {!isCreating && !editingEntityId ? (
           <div className="max-w-5xl mx-auto" style={{ maxWidth: '64rem', margin: '0 auto' }}>
             {/* Tabs */}

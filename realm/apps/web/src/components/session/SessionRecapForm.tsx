@@ -64,7 +64,7 @@ export function SessionRecapForm({
           Summarize what happened tonight. The system will automatically combine your narrative notes with the mechanical data (dice rolls, HP, locations) to create a formatted Session Chronicle.
         </p>
 
-        <div className="flex-1 overflow-y-auto pr-2 space-y-6">
+        <div className="flex-1 overflow-y-auto min-h-0 pr-2 space-y-6">
           
           {/* DM Narrative Inputs */}
           <div className="space-y-4">

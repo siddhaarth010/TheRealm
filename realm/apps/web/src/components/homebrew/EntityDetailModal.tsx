@@ -129,7 +129,7 @@ export function EntityDetailModal({ entity, type, source, onClose, onClone }: En
           <X size={16} />
         </button>
 
-        <div className="p-8 overflow-y-auto texture-linen rounded-t-xl flex-1">
+        <div className="p-8 overflow-y-auto texture-linen rounded-t-xl flex-1 min-h-0">
           {isMonster(entity) && renderMonster(entity)}
           {isItem(entity) && renderItem(entity)}
           {isSpell(entity) && renderSpell(entity)}

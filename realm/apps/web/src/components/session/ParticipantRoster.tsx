@@ -34,6 +34,9 @@ export default function ParticipantRoster({
   const [newEmoji, setNewEmoji] = useState('GBL');
   const [confirmRemove, setConfirmRemove] = useState<string | null>(null);
 
+  const [conditionDuration, setConditionDuration] = useState<string>('permanent');
+  const [tempHpInput, setTempHpInput] = useState('');
+
   const sorted = [...participants].sort((a, b) => a.turn_order - b.turn_order);
 
   const handleDamage = (participantId: string) => {
@@ -174,15 +177,15 @@ export default function ParticipantRoster({
               {isDM && isSelected && (
                 <div className="participant-row__controls" onClick={(e) => e.stopPropagation()}>
                   {/* Damage / Heal */}
-                  <div className="participant-row__hp-controls">
+                  <div className="participant-row__hp-controls" style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }}>
                     <input
                       type="number"
                       min="1"
                       value={hpInput}
                       onChange={(e) => setHpInput(e.target.value)}
-                      placeholder="Amount"
+                      placeholder="Amt"
                       className="input"
-                      style={{ width: '90px', minHeight: '36px', fontSize: 'var(--text-sm)', textAlign: 'center' }}
+                      style={{ width: '60px', minHeight: '32px', fontSize: 'var(--text-sm)', textAlign: 'center' }}
                       autoFocus
                     />
                     <button
@@ -190,7 +193,7 @@ export default function ParticipantRoster({
                       className="btn btn--sm"
                       style={{ background: 'hsla(0, 65%, 52%, 0.2)', color: 'var(--color-danger)', border: '1px solid hsla(0, 65%, 52%, 0.3)' }}
                     >
-                       Damage
+                       Dmg
                     </button>
                     <button
                       onClick={() => handleHeal(p.id)}
@@ -199,14 +202,44 @@ export default function ParticipantRoster({
                     >
                        Heal
                     </button>
+                    <input
+                      type="number"
+                      min="1"
+                      value={tempHpInput}
+                      onChange={(e) => setTempHpInput(e.target.value)}
+                      placeholder="Temp"
+                      className="input"
+                      style={{ width: '60px', minHeight: '32px', fontSize: 'var(--text-sm)', textAlign: 'center', marginLeft: 'var(--space-2)' }}
+                    />
+                    <button
+                      onClick={() => { /* onUpdateTempHp(p.id, parseInt(tempHpInput)); */ setTempHpInput(''); }}
+                      className="btn btn--sm"
+                      style={{ background: 'hsla(200, 80%, 50%, 0.2)', color: '#00ccff', border: '1px solid hsla(200, 80%, 50%, 0.3)' }}
+                    >
+                       Temp HP
+                    </button>
                   </div>
 
                   {/* Conditions */}
-                  <div className="participant-row__condition-picker">
-                    <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-tertiary)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                      Add Condition
-                    </span>
-                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px', marginTop: '4px' }}>
+                  <div className="participant-row__condition-picker" style={{ marginTop: 'var(--space-3)' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+                      <span style={{ fontSize: 'var(--text-xs)', color: 'var(--color-text-tertiary)', fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                        Add Condition
+                      </span>
+                      <select 
+                        className="input" 
+                        style={{ height: '24px', padding: '0 8px', fontSize: '10px' }}
+                        value={conditionDuration}
+                        onChange={(e) => setConditionDuration(e.target.value)}
+                      >
+                        <option value="permanent">Permanent</option>
+                        <option value="rounds">1 Round</option>
+                        <option value="until_target_turn_start">Until target turn start</option>
+                        <option value="until_target_turn_end">Until target turn end</option>
+                        <option value="concentration">Concentration</option>
+                      </select>
+                    </div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '4px' }}>
                       {SRD_CONDITIONS.map(cond => (
                         <button
                           key={cond}

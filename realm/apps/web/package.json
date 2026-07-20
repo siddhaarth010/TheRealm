@@ -11,15 +11,23 @@
   "dependencies": {
     "@3d-dice/dice-box": "^1.1.4",
     "@realm/shared": "*",
+    "@supabase/supabase-js": "^2.110.0",
+    "@types/lodash": "^4.17.24",
     "canvas-confetti": "^1.9.3",
     "gray-matter": "^4.0.3",
+    "idb-keyval": "^6.2.6",
+    "konva": "^10.3.0",
     "leaflet": "^1.9.4",
+    "lodash": "^4.18.1",
     "lucide-react": "^0.400.0",
     "next": "16.2.9",
     "react": "19.2.4",
     "react-dom": "19.2.4",
+    "react-konva": "^19.2.5",
     "react-leaflet": "^5.0.0",
-    "react-markdown": "^10.1.0"
+    "react-markdown": "^10.1.0",
+    "use-image": "^1.1.4",
+    "zustand": "^5.0.14"
   },
   "devDependencies": {
     "@types/canvas-confetti": "^1.6.4",
